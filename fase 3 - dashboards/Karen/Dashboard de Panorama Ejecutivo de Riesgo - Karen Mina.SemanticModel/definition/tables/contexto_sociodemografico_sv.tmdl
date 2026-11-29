@@ -1,0 +1,81 @@
+table contexto_sociodemografico_sv
+	lineageTag: 4774c2a9-9a0f-41c8-8e5f-30e8ba7b0509
+
+	column department
+		dataType: string
+		lineageTag: 0eb80600-c9d4-455a-b46a-5f9c586f08fd
+		summarizeBy: none
+		sourceColumn: department
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column area
+		dataType: string
+		lineageTag: 3b831c00-d02c-486f-a33a-21dbc24e4886
+		summarizeBy: none
+		sourceColumn: area
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_personas
+		dataType: int64
+		formatString: 0
+		lineageTag: 65f2be74-97e1-45ef-9bdc-d9c010fc2d91
+		summarizeBy: sum
+		sourceColumn: total_personas
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column edad_promedio
+		dataType: double
+		lineageTag: 102283ac-1a8b-4c02-91ec-188431f10ff9
+		summarizeBy: sum
+		sourceColumn: edad_promedio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column edad_minima
+		dataType: int64
+		formatString: 0
+		lineageTag: 386c986f-3ef3-49d1-94e8-d5978e3a0d48
+		summarizeBy: sum
+		sourceColumn: edad_minima
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column edad_maxima
+		dataType: int64
+		formatString: 0
+		lineageTag: 42486572-8142-40f1-a2dd-4e189fea491e
+		summarizeBy: sum
+		sourceColumn: edad_maxima
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition contexto_sociodemografico_sv = m
+		mode: import
+		source =
+				let
+				    Origen = DatabricksMultiCloud.Catalogs("dbc-28075450-1a54.cloud.databricks.com", "/sql/1.0/warehouses/57e34314be645ca7", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]),
+				    workspace_Database = Origen{[Name="workspace",Kind="Database"]}[Data],
+				    kraf_gold_Schema = workspace_Database{[Name="kraf_gold",Kind="Schema"]}[Data],
+				    contexto_sociodemografico_sv_Table = kraf_gold_Schema{[Name="contexto_sociodemografico_sv",Kind="Table"]}[Data]
+				in
+				    contexto_sociodemografico_sv_Table
+
+	changedProperty = IsHidden
+
