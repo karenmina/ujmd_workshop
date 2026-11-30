@@ -1,0 +1,58 @@
+table medidas_KRAF
+	lineageTag: bd443686-8a35-4239-8e43-65167d5bdce5
+
+	measure '% Transferencias Atipicas' =
+			
+			DIVIDE(
+			    [Transferencias Atipicas],
+			    [Total Registros Cargados],
+			    0
+			)
+		lineageTag: 200be1f4-51c0-4e81-bc93-c84327b1f31e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Monto Total' =
+			
+			SUM('transferencias_riesgo'[monto])
+		lineageTag: 2221c931-ac01-471e-bf84-69afc1ef28d0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ticket Promedio' =
+			
+			AVERAGE('transferencias_riesgo'[monto])
+		lineageTag: 77b87e0e-e7de-484f-82ca-eb9811a735be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Transferencias Atipicas' =
+			
+			CALCULATE(
+			    COUNTROWS('transferencias_riesgo'),
+			    'transferencias_riesgo'[clasificacion] = "ATIPICA"
+			)
+		formatString: 0
+		lineageTag: b36f99f7-26db-40ec-b875-e775b747829b
+
+	measure 'Total Registros Cargados' =
+			
+			COUNTROWS('transferencias_riesgo')
+		formatString: 0
+		lineageTag: f772e321-a8f9-4afb-a3a0-3ffa4577883c
+
+	column Value
+		formatString: 0
+		lineageTag: 149c2fe6-3136-4cba-a2f8-3fa119a7d6bd
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition medidas_KRAF = calculated
+		mode: import
+		source = { 1 }
+
+	annotation PBI_Id = bd7547f4cb4347578cbef7880bc4eefc
+

@@ -1,0 +1,162 @@
+table transferencias_atipicas
+	lineageTag: e561c69a-9bf2-4ca2-aade-a77dc802ffde
+
+	column transferencia_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bfafa281-419b-4c2f-a6e5-ead8bff58993
+		summarizeBy: sum
+		sourceColumn: transferencia_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cuenta_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bd1b528a-bf32-45de-8069-a9277afcc9d5
+		summarizeBy: sum
+		sourceColumn: cuenta_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column entidad_financiera_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 67c93dea-df80-4a81-af53-95fa9b70cd04
+		summarizeBy: sum
+		sourceColumn: entidad_financiera_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_transferencia_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 70a95d0a-6b2e-414b-b62c-8ee37cee1566
+		summarizeBy: sum
+		sourceColumn: tipo_transferencia_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column monto
+		dataType: double
+		lineageTag: d089a1f6-cf89-4b5a-8f32-454055eb6b3b
+		summarizeBy: sum
+		sourceColumn: monto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fecha_hora
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7d3ec09d-afe1-4a47-bfb1-5390e2e5239b
+		summarizeBy: none
+		sourceColumn: fecha_hora
+
+		variation Variación
+			isDefault
+			relationship: 45971918-39db-41a7-b60b-b4964df4b600
+			defaultHierarchy: LocalDateTable_c4258df4-fb59-45db-b4c1-a6ebe899421f.'Jerarquía de fechas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cuenta_destino
+		dataType: string
+		lineageTag: 9c2c6e94-619e-4c7f-a4ab-4db3f1e8a0ed
+		summarizeBy: none
+		sourceColumn: cuenta_destino
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column referencia
+		dataType: string
+		lineageTag: be5f5d1f-bc7f-4256-9e00-1395e8a8934f
+		summarizeBy: none
+		sourceColumn: referencia
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column canal
+		dataType: string
+		lineageTag: 1d9f1503-9c4e-4d59-9067-d80b93d9f6b5
+		summarizeBy: none
+		sourceColumn: canal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: cbe6e633-fe97-46fd-a240-560be96391d4
+		summarizeBy: none
+		sourceColumn: estado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column promedio_canal
+		dataType: double
+		lineageTag: 0e7f98b7-8b93-42ff-982e-6f9e20836555
+		summarizeBy: sum
+		sourceColumn: promedio_canal
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column veces_promedio
+		dataType: double
+		lineageTag: ef170f84-d108-4142-affa-c21d5af5de52
+		summarizeBy: sum
+		sourceColumn: veces_promedio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column clasificacion
+		dataType: string
+		lineageTag: 575a98ec-97ba-46e5-85c6-8924ae70b20b
+		summarizeBy: none
+		sourceColumn: clasificacion
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition transferencias_atipicas = m
+		mode: import
+		source =
+				let
+				    Origen = DatabricksMultiCloud.Catalogs("dbc-28075450-1a54.cloud.databricks.com", "/sql/1.0/warehouses/57e34314be645ca7", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]),
+				    workspace_Database = Origen{[Name="workspace",Kind="Database"]}[Data],
+				    kraf_gold_Schema = workspace_Database{[Name="kraf_gold",Kind="Schema"]}[Data],
+				    transferencias_atipicas_Table = kraf_gold_Schema{[Name="transferencias_atipicas",Kind="Table"]}[Data]
+				in
+				    transferencias_atipicas_Table
+
+	changedProperty = IsHidden
+
