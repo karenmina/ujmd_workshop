@@ -1,0 +1,82 @@
+table contexto_tipo_cambio
+	lineageTag: ea2b6fab-a85a-4d82-bf6b-13d8e0f0b9b3
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9e61ccf3-1e9e-407d-b8a1-d0b219bbc50c
+		summarizeBy: none
+		sourceColumn: fecha
+
+		variation Variación
+			isDefault
+			relationship: baf1b093-78d4-422e-a23f-660c363facda
+			defaultHierarchy: LocalDateTable_a336cbd2-8d9a-4dbe-b15f-0ca108a26040.'Jerarquía de fechas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column brazilian_real
+		dataType: double
+		lineageTag: 2501b72d-ec71-407e-bbb0-d8e9a8f32a43
+		summarizeBy: sum
+		sourceColumn: brazilian_real
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column chilean_peso
+		dataType: double
+		lineageTag: 2de8930a-0771-41a6-888d-ffa85dab3043
+		summarizeBy: sum
+		sourceColumn: chilean_peso
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column colombian_peso
+		dataType: double
+		lineageTag: 82f180b8-23ae-48a0-9a8d-19ed883320c9
+		summarizeBy: sum
+		sourceColumn: colombian_peso
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mexican_peso
+		dataType: double
+		lineageTag: 26361833-ba3f-4b3c-a78f-992ef65d4f00
+		summarizeBy: sum
+		sourceColumn: mexican_peso
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition contexto_tipo_cambio = m
+		mode: import
+		source =
+				let
+				    Origen = DatabricksMultiCloud.Catalogs("dbc-28075450-1a54.cloud.databricks.com", "/sql/1.0/warehouses/57e34314be645ca7", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]),
+				    workspace_Database = Origen{[Name="workspace",Kind="Database"]}[Data],
+				    kraf_gold_Schema = workspace_Database{[Name="kraf_gold",Kind="Schema"]}[Data],
+				    contexto_tipo_cambio_Table = kraf_gold_Schema{[Name="contexto_tipo_cambio",Kind="Table"]}[Data]
+				in
+				    contexto_tipo_cambio_Table
+
+	changedProperty = IsHidden
+
