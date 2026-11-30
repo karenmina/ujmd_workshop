@@ -1,0 +1,26 @@
+table DimTipoTransferencia
+	lineageTag: 4e7c2a40-62e3-43ef-8e64-f3e6d7bdf29d
+
+	column tipo_transferencia_id
+		formatString: 0
+		lineageTag: 77f9ae61-bcff-4768-bb3f-e34478c3d100
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [tipo_transferencia_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTipoTransferencia = calculated
+		mode: import
+		source =
+				
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        transferencias_riesgo,
+				        "tipo_transferencia_id",
+				        transferencias_riesgo[tipo_transferencia_id]
+				    )
+				)
+
+	annotation PBI_Id = 4d27087ec21f4ddeb7b0ba1eb2960081
+
