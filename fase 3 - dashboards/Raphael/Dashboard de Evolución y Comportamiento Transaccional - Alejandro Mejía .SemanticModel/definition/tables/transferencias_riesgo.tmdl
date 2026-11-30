@@ -1,0 +1,155 @@
+table transferencias_riesgo
+	lineageTag: 06a1491c-e59b-4c76-8b20-f26ffe80df09
+
+	column transferencia_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a3dcce8-3f1f-40b6-b6db-dcba4dcf19cd
+		summarizeBy: sum
+		sourceColumn: transferencia_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cuenta_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6dfa9c18-e2b4-486d-8b44-79d18851d15e
+		summarizeBy: sum
+		sourceColumn: cuenta_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column entidad_financiera_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 53505d16-e7e2-45d6-b605-b352aa5aaad7
+		summarizeBy: sum
+		sourceColumn: entidad_financiera_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_transferencia_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 226c7955-fb9b-4910-af64-cee3940e33e9
+		summarizeBy: none
+		sourceColumn: tipo_transferencia_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column monto
+		dataType: double
+		lineageTag: defdc51f-0117-4722-93f0-1fb30c73f3c1
+		summarizeBy: sum
+		sourceColumn: monto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fecha_hora
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cdf62022-e800-432d-844f-6d8d16d29462
+		summarizeBy: none
+		sourceColumn: fecha_hora
+
+		variation Variación
+			isDefault
+			relationship: fb2706b6-9a40-4fc3-b96d-94c7e341e57c
+			defaultHierarchy: LocalDateTable_543e5a4d-b83c-4178-b1ce-2267e991970e.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column cuenta_destino
+		dataType: string
+		lineageTag: 60787f68-d358-44c5-8422-707caf889870
+		summarizeBy: none
+		sourceColumn: cuenta_destino
+
+		annotation SummarizationSetBy = Automatic
+
+	column referencia
+		dataType: string
+		lineageTag: ef460847-d85c-4230-a696-10b10e088e7a
+		summarizeBy: none
+		sourceColumn: referencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column canal
+		dataType: string
+		lineageTag: a8c6d944-d8c4-42b3-a2c8-7c1fceebe33d
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: 30f51f48-07a8-4461-ac5c-5f90299bd0d1
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column promedio_canal
+		dataType: double
+		lineageTag: 85868b42-edee-485b-9010-90beeb518a6f
+		summarizeBy: sum
+		sourceColumn: promedio_canal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column diferencia_promedio
+		dataType: double
+		lineageTag: f6543020-700a-4e61-8cbe-c859f506bd15
+		summarizeBy: sum
+		sourceColumn: diferencia_promedio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column clasificacion
+		dataType: string
+		lineageTag: 9362560f-e691-45bd-b5b1-1dc529568369
+		summarizeBy: none
+		sourceColumn: clasificacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha =
+			
+			DATE(
+			    YEAR('transferencias_riesgo'[fecha_hora]),
+			    MONTH('transferencias_riesgo'[fecha_hora]),
+			    DAY('transferencias_riesgo'[fecha_hora])
+			)
+		formatString: General Date
+		lineageTag: 2ca096d4-722c-45c3-a498-d82d44135439
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Columna = medidas
+		lineageTag: 4d285361-724f-4ff5-9b8f-00d9c3070c32
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition transferencias_riesgo = m
+		mode: import
+		source =
+				let
+				    Origen = DatabricksMultiCloud.Catalogs("dbc-28075450-1a54.cloud.databricks.com", "/sql/1.0/warehouses/57e34314be645ca7", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=null]),
+				    workspace_Database = Origen{[Name="workspace",Kind="Database"]}[Data],
+				    kraf_gold_Schema = workspace_Database{[Name="kraf_gold",Kind="Schema"]}[Data],
+				    transferencias_riesgo_Table = kraf_gold_Schema{[Name="transferencias_riesgo",Kind="Table"]}[Data]
+				in
+				    transferencias_riesgo_Table
+
+	annotation PBI_ResultType = Table
+
