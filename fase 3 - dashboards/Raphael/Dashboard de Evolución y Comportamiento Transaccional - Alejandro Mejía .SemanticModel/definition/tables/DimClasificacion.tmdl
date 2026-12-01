@@ -1,0 +1,24 @@
+table DimClasificacion
+	lineageTag: 25617a9f-08ac-40de-a66e-2844df3f3f9f
+
+	column clasificacion
+		lineageTag: 477c77f4-01c1-4b1b-ba43-a18064c23f6f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [clasificacion]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimClasificacion = calculated
+		mode: import
+		source =
+				
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        transferencias_riesgo,
+				        "clasificacion", transferencias_riesgo[clasificacion]
+				    )
+				)
+
+	annotation PBI_Id = 40ef3c9c02624f0dbecad50a37bc1ee1
+

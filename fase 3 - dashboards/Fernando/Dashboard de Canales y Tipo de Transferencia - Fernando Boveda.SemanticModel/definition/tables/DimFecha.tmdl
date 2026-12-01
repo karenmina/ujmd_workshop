@@ -1,0 +1,68 @@
+table DimFecha
+	lineageTag: ab0f7b60-90c0-4881-a673-7b670a213c60
+
+	column Date
+		formatString: General Date
+		lineageTag: 7a69f08c-ee1c-4bfd-80bc-6e292564a4de
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variación
+			isDefault
+			relationship: 0134b9f6-5eeb-4619-8c48-fbd2b06570db
+			defaultHierarchy: LocalDateTable_146de8bc-a0ec-45e9-be01-c51615b61ec5.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año
+		formatString: 0
+		lineageTag: 461c1770-ea28-45f6-b267-c9c765c7cbdd
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNumero
+		formatString: 0
+		lineageTag: 75d117df-e70b-442c-a3a8-868074a7ed85
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MesNumero]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		lineageTag: ea461f04-b8e1-421e-ad41-c736e0d29f44
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AñoMes
+		lineageTag: 70294b31-a9e5-4978-af18-f346da412d21
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AñoMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimFecha = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDAR(
+				        MIN('transferencias_riesgo'[fecha_hora]),
+				        MAX('transferencias_riesgo'[fecha_hora])
+				    ),
+				    "Año", YEAR([Date]),
+				    "MesNumero", MONTH([Date]),
+				    "Mes", FORMAT([Date], "MMMM"),
+				    "AñoMes", FORMAT([Date], "yyyy-MM")
+				)
+
+	annotation PBI_Id = 2fff372bc06a469693d5442e8a250726
+

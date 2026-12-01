@@ -1,0 +1,34 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-SV
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["contexto_economico_pais","contexto_tipo_cambio","transferencias_atipicas","contexto_sociodemografico_sv","transferencias_riesgo"]
+
+annotation PBI_ProTooling = ["WebModelingEdit","DaxQueryView_Desktop","DevMode"]
+
+annotation __LastRPTime = 134401395559171798
+
+ref table contexto_economico_pais
+ref table contexto_tipo_cambio
+ref table DateTableTemplate_a797ed9e-c4fd-4495-bc63-49191d47d6c5
+ref table LocalDateTable_a336cbd2-8d9a-4dbe-b15f-0ca108a26040
+ref table transferencias_atipicas
+ref table LocalDateTable_c4258df4-fb59-45db-b4c1-a6ebe899421f
+ref table contexto_sociodemografico_sv
+ref table transferencias_riesgo
+ref table LocalDateTable_543e5a4d-b83c-4178-b1ce-2267e991970e
+ref table DimFecha
+ref table LocalDateTable_146de8bc-a0ec-45e9-be01-c51615b61ec5
+ref table medidas_KRAF
+ref table DimCanal
+ref table DimClasificacion
+ref table DimTipoTransferencia
+
+ref cultureInfo es-ES
+

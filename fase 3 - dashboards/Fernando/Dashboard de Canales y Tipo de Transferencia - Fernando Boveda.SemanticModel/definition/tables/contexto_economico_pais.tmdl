@@ -1,0 +1,117 @@
+table contexto_economico_pais
+	lineageTag: a2c78f23-c124-40a7-b204-22f24cece7d1
+
+	measure DimFecha =
+			
+			ADDCOLUMNS(
+			    CALENDAR(
+			        MIN('transferencias_riesgo'[fecha_hora]),
+			        MAX('transferencias_riesgo'[fecha_hora])
+			    ),
+			    "Año", YEAR([Date]),
+			    "MesNumero", MONTH([Date]),
+			    "Mes", FORMAT([Date], "MMMM"),
+			    "AñoMes", FORMAT([Date], "yyyy-MM")
+			)
+		lineageTag: 4708162e-e6c8-47ac-af36-1b7b7975d96f
+
+		changedProperty = IsHidden
+
+	column country_code
+		dataType: string
+		lineageTag: 01cae301-ad2d-4f85-96f0-f4e3ac1882d6
+		summarizeBy: none
+		sourceColumn: country_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_name
+		dataType: string
+		lineageTag: 7d18f051-9831-4eaf-bd13-17dbfdc2d41b
+		summarizeBy: none
+		sourceColumn: country_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: ee8a3c6b-e496-4258-b800-37d8bb504f26
+		summarizeBy: sum
+		sourceColumn: year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column inflation_rate
+		dataType: double
+		lineageTag: 9f565f1d-5011-4c3e-9e58-b2f159100d5f
+		summarizeBy: sum
+		sourceColumn: inflation_rate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rating_foreign
+		dataType: string
+		lineageTag: 0db9e14b-9471-4717-8263-dfb0a0300b61
+		summarizeBy: none
+		sourceColumn: rating_foreign
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_foreign_outlook
+		dataType: string
+		lineageTag: 339b5ec7-9e32-43ab-80d6-0ca307872b93
+		summarizeBy: none
+		sourceColumn: rating_foreign_outlook
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_local
+		dataType: string
+		lineageTag: 0d25efaa-5a49-4c8f-b6e7-6c90caf8ee45
+		summarizeBy: none
+		sourceColumn: rating_local
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_local_outlook
+		dataType: string
+		lineageTag: 377a880f-272f-4266-bea8-9f5be09298d2
+		summarizeBy: none
+		sourceColumn: rating_local_outlook
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition contexto_economico_pais = m
+		mode: import
+		source =
+				let
+				    Origen = DatabricksMultiCloud.Catalogs("dbc-28075450-1a54.cloud.databricks.com", "/sql/1.0/warehouses/57e34314be645ca7", [Catalog = null, Database = null, QueryTags = null, EnableAutomaticProxyDiscovery = "enabled", Implementation = "2.0", Protocol = null]),
+				    workspace_Database = Origen{[Name="workspace",Kind="Database"]}[Data],
+				    kraf_gold_Schema = workspace_Database{[Name="kraf_gold",Kind="Schema"]}[Data],
+				    contexto_economico_pais_Table = kraf_gold_Schema{[Name="contexto_economico_pais",Kind="Table"]}[Data]
+				in
+				    contexto_economico_pais_Table
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

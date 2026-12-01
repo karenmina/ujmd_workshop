@@ -1,0 +1,24 @@
+table DimCanal
+	lineageTag: ace1674b-dae9-4f9c-bc1c-8887c2aa1d8d
+
+	column canal
+		lineageTag: ef61b865-028e-4397-8a02-54612f7dcada
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [canal]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCanal = calculated
+		mode: import
+		source =
+				
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        transferencias_riesgo,
+				        "canal", transferencias_riesgo[canal]
+				    )
+				)
+
+	annotation PBI_Id = 248caeff43184dd09f34fd1294e2944e
+
