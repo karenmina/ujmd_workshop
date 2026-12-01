@@ -1,0 +1,36 @@
+relationship baf1b093-78d4-422e-a23f-660c363facda
+	joinOnDateBehavior: datePartOnly
+	fromColumn: contexto_tipo_cambio.fecha
+	toColumn: LocalDateTable_a336cbd2-8d9a-4dbe-b15f-0ca108a26040.Date
+
+relationship 45971918-39db-41a7-b60b-b4964df4b600
+	joinOnDateBehavior: datePartOnly
+	fromColumn: transferencias_atipicas.fecha_hora
+	toColumn: LocalDateTable_c4258df4-fb59-45db-b4c1-a6ebe899421f.Date
+
+relationship fb2706b6-9a40-4fc3-b96d-94c7e341e57c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: transferencias_riesgo.fecha_hora
+	toColumn: LocalDateTable_543e5a4d-b83c-4178-b1ce-2267e991970e.Date
+
+relationship 0134b9f6-5eeb-4619-8c48-fbd2b06570db
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimFecha.Date
+	toColumn: LocalDateTable_146de8bc-a0ec-45e9-be01-c51615b61ec5.Date
+
+relationship 652e6f59-d8f9-ef16-3e3e-1394aff5dc61
+	fromColumn: transferencias_riesgo.Fecha
+	toColumn: DimFecha.Date
+
+relationship 9c612435-5ca6-495b-2e33-ff8cad2cf53c
+	fromColumn: transferencias_riesgo.clasificacion
+	toColumn: DimClasificacion.clasificacion
+
+relationship 3a6b3d93-657c-ad90-0fe6-e8a608a8925f
+	fromColumn: transferencias_riesgo.canal
+	toColumn: DimCanal.canal
+
+relationship 77a63f2c-05af-f2fb-4bec-8394f909dc2d
+	fromColumn: transferencias_riesgo.tipo_transferencia_id
+	toColumn: DimTipoTransferencia.tipo_transferencia_id
+

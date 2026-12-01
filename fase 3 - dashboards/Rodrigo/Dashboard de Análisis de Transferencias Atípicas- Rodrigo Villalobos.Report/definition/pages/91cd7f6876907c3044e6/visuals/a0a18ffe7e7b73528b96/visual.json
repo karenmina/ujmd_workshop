@@ -1,0 +1,235 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a0a18ffe7e7b73528b96",
+  "position": {
+    "x": 80,
+    "y": 673.33333333333337,
+    "z": 6,
+    "height": 363.33333333333337,
+    "width": 906.66666666666674,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "transferencias_riesgo"
+                    }
+                  },
+                  "Property": "referencia"
+                }
+              },
+              "queryRef": "transferencias_riesgo.referencia",
+              "nativeQueryRef": "referencia"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "transferencias_riesgo"
+                            }
+                          },
+                          "Name": "Variación",
+                          "Property": "fecha_hora"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía de fechas"
+                    }
+                  },
+                  "Level": "Año"
+                }
+              },
+              "queryRef": "transferencias_riesgo.fecha_hora.Variación.Jerarquía de fechas.Año",
+              "nativeQueryRef": "fecha_hora Año"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "transferencias_riesgo"
+                            }
+                          },
+                          "Name": "Variación",
+                          "Property": "fecha_hora"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía de fechas"
+                    }
+                  },
+                  "Level": "Trimestre"
+                }
+              },
+              "queryRef": "transferencias_riesgo.fecha_hora.Variación.Jerarquía de fechas.Trimestre",
+              "nativeQueryRef": "fecha_hora Trimestre"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "transferencias_riesgo"
+                            }
+                          },
+                          "Name": "Variación",
+                          "Property": "fecha_hora"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía de fechas"
+                    }
+                  },
+                  "Level": "Mes"
+                }
+              },
+              "queryRef": "transferencias_riesgo.fecha_hora.Variación.Jerarquía de fechas.Mes",
+              "nativeQueryRef": "fecha_hora Mes"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "transferencias_riesgo"
+                            }
+                          },
+                          "Name": "Variación",
+                          "Property": "fecha_hora"
+                        }
+                      },
+                      "Hierarchy": "Jerarquía de fechas"
+                    }
+                  },
+                  "Level": "Día"
+                }
+              },
+              "queryRef": "transferencias_riesgo.fecha_hora.Variación.Jerarquía de fechas.Día",
+              "nativeQueryRef": "fecha_hora Día"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "transferencias_riesgo"
+                    }
+                  },
+                  "Property": "cuenta_id"
+                }
+              },
+              "queryRef": "Sum(transferencias_riesgo.cuenta_id)",
+              "nativeQueryRef": "cuenta_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "transferencias_riesgo"
+                    }
+                  },
+                  "Property": "cuenta_destino"
+                }
+              },
+              "queryRef": "transferencias_riesgo.cuenta_destino",
+              "nativeQueryRef": "cuenta_destino"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "transferencias_riesgo"
+                    }
+                  },
+                  "Property": "canal"
+                }
+              },
+              "queryRef": "transferencias_riesgo.canal",
+              "nativeQueryRef": "canal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "transferencias_riesgo"
+                    }
+                  },
+                  "Property": "estado"
+                }
+              },
+              "queryRef": "transferencias_riesgo.estado",
+              "nativeQueryRef": "estado"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "transferencias_riesgo"
+                        }
+                      },
+                      "Property": "monto"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(transferencias_riesgo.monto)",
+              "nativeQueryRef": "Suma de monto"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "transferencias_riesgo"
+                      }
+                    },
+                    "Property": "monto"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
